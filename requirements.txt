@@ -1,0 +1,5 @@
+ultralytics
+torch      # CHANGED FROM pytorch
+pandas
+numpy
+opencv-python # Corrected spelling
