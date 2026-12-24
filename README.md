@@ -1,30 +1,31 @@
+# Tennis match analysis
 
-# Tennis Analysis
+Tracks the players and ball in a tennis video, maps them onto a small top-down court, and measures shots and movement.
 
-## Introduction
-This project analyzes Tennis players in a video to measure their speed, ball shot speed and number of shots. This project will detect players and the tennis ball using YOLO and also utilizes CNNs to extract court keypoints. This hands on project is perfect for polishing your machine learning, and computer vision skills. 
+This builds on [Abdullah Tarek's tennis_analysis](https://github.com/abdullahtarek/tennis_analysis), which provides the detection, tracking, court keypoints and mini court.
 
-## Output Videos
-Here is a screenshot from one of the output videos:
+![Output frame](output_videos/screenshot.jpeg)
 
-![Screenshot](output_videos/screenshot.jpeg)
+## What I added
 
-## Models Used
-* YOLO v8 for player detection
-* Fine Tuned YOLO for tennis ball detection
-* Court Key point extraction
+- **Shot placement**: labels each shot as deep or short, cross-court or down the line, in the net or out
+- **Landing prediction** (`predict.py`): estimates where the ball will land by fitting a line to its recent positions
+- **Charts** (`visualize_tennis_data.py`): shot speed, player speed, placement heatmap, and predicted against actual landing points
+- A summary comparing both players at the end of a run
 
-* Trained YOLOV5 model: https://drive.google.com/file/d/1UZwiG1jkWgce9lNhxJ2L0NVjX1vGM05U/view?usp=sharing
-* Trained tennis court key point model: https://drive.google.com/file/d/1QrTOF1ToQ4plsSZbkBs3zOLkVt3MBlta/view?usp=sharing
+## Run it
 
-## Training
-* Tennis ball detetcor with YOLO: training/tennis_ball_detector_training.ipynb
-* Tennis court keypoint with Pytorch: training/tennis_court_keypoints_training.ipynb
+Download the [ball detector](https://drive.google.com/file/d/1UZwiG1jkWgce9lNhxJ2L0NVjX1vGM05U/view?usp=sharing) and [court keypoint model](https://drive.google.com/file/d/1QrTOF1ToQ4plsSZbkBs3zOLkVt3MBlta/view?usp=sharing) into `models/`, named `yolo5_last.pt` and `keypoints_model.pth`.
 
-## Requirements
-* python3.8
-* ultralytics
-* pytroch
-* pandas
-* numpy 
-* opencv
+```bash
+pip install -r requirements.txt
+python main.py
+python visualize_tennis_data.py
+```
+
+The result is saved to `output_videos/output_video.avi`.
+
+## Limitations
+
+- Player and ball detections are read from saved files in `tracker_stubs/`. To use another video, set `read_from_stub=False` in `main.py`.
+- Landing prediction assumes the ball moves in a straight line at constant speed, so it's a rough estimate.

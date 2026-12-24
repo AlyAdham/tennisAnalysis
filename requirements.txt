@@ -1,5 +1,9 @@
 ultralytics
-torch      # CHANGED FROM pytorch
+torch
+torchvision
 pandas
 numpy
-opencv-python # Corrected spelling
+opencv-python
+scikit-learn
+matplotlib
+seaborn
